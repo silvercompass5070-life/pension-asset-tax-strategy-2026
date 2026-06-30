@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2026 연금 자산 운용 및 절세 전략 가이드 | 노후나침반</title>
+<style>
+:root{
+  --bg:#0a0a0a;--bg2:#121212;--bg3:#1a1a1a;--card:#161616;
+  --border:#2a2a2a;--lime:#c8e639;--lime2:#a8c020;--lime3:#e0f080;
+  --warn:#e74c3c;--warn2:#ff6b5e;--gold:#f0c040;
+  --text:#f0f0f0;--text2:#9a9a9a;--text3:#5a5a5a;
+  --r:10px;--rsm:6px;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Apple SD Gothic Neo','Noto Sans KR',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;font-size:15px;line-height:1.65}
+header{background:var(--bg2);border-bottom:1px solid var(--border);position:sticky;top:0;z-index:100}
+.hi{max-width:780px;margin:0 auto;padding:14px 16px 0}
+.ht{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.logo{background:var(--lime);color:#0a0a0a;font-size:10px;font-weight:900;padding:3px 9px;border-radius:20px;letter-spacing:.06em;white-space:nowrap}
+.htitle{font-size:16px;font-weight:700;color:var(--text)}
+.hsub{font-size:11px;color:var(--text3);margin-left:auto;white-space:nowrap}
+.tabs{display:flex;overflow-x:auto;scrollbar-width:none;border-top:1px solid var(--border)}
+.tabs::-webkit-scrollbar{display:none}
+.tbtn{background:none;border:none;color:var(--text3);font-size:12.5px;font-weight:600;padding:10px 14px;cursor:pointer;white-space:nowrap;border-bottom:3px solid transparent;font-family:inherit;transition:color .2s,border-color .2s;flex-shrink:0}
+.tbtn.on{color:var(--lime);border-bottom-color:var(--lime)}
+.tbtn:hover{color:var(--text)}
+.content{max-width:780px;margin:0 auto;padding:24px 16px 64px}
+.panel{display:none}.panel.on{display:block}
+.sh{font-size:21px;font-weight:800;color:var(--text);margin-bottom:6px;line-height:1.25}
+.ss{font-size:13px;color:var(--text2);margin-bottom:22px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:20px;margin-bottom:14px}
+.ctitle{font-size:14px;font-weight:700;color:var(--lime);margin-bottom:12px;display:flex;align-items:center;gap:7px}
+.sg{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}
+.sb{background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:16px 12px;text-align:center}
+.sb.lb{border-color:var(--lime2)}
+.sn{font-size:26px;font-weight:900;color:var(--lime);line-height:1}
+.sd{font-size:11px;color:var(--text2);margin-top:6px}
+.flow{display:flex;flex-direction:column}
+.fstep{display:flex;gap:12px;align-items:flex-start;position:relative}
+.fstep:not(:last-child)::after{content:'';position:absolute;left:16px;top:36px;bottom:-14px;width:2px;background:var(--border)}
+.fnum{flex-shrink:0;width:34px;height:34px;border-radius:50%;background:var(--lime2);color:#0a0a0a;font-weight:900;font-size:14px;display:flex;align-items:center;justify-content:center;z-index:1}
+.fbody{flex:1;background:var(--bg3);border:1px solid var(--border);border-radius:var(--rsm);padding:12px 14px;margin-bottom:16px}
+.fbody h3{font-size:14px;font-weight:700;color:var(--text);margin-bottom:4px}
+.fbody p{font-size:13px;color:var(--text2)}
+.ftag{display:inline-block;background:#1a2008;color:var(--lime);font-size:11px;font-weight:700;padding:2px 8px;border-radius:20px;margin-top:6px;border:1px solid var(--lime2)}
+.ftag.warn{background:#1a0a08;color:var(--warn2);border-color:var(--warn)}
+.wbox{background:#180a08;border:1px solid var(--warn);border-left:4px solid var(--warn);border-radius:var(--rsm);padding:14px 16px;margin-bottom:12px}
+.wbox .wt{color:var(--warn2);font-weight:700;font-size:14px;margin-bottom:6px}
+.wbox p,.wbox li{font-size:13px;color:#d08080}
+.wbox ul{padding-left:14px}.wbox li{margin-bottom:4px}
+.sbox{background:#141a06;border:1px solid var(--lime2);border-left:4px solid var(--lime);border-radius:var(--rsm);padding:14px 16px;margin-bottom:12px}
+.sbox .st{color:var(--lime);font-weight:700;font-size:14px;margin-bottom:6px}
+.sbox p,.sbox li{font-size:13px;color:var(--text2)}
+.sbox ul{padding-left:14px}.sbox li{margin-bottom:4px}
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+.cc{background:var(--bg3);border:1px solid var(--border);border-radius:var(--r);padding:14px}
+.cc h3{font-size:13px;font-weight:700;margin-bottom:8px}
+.cc li{font-size:13px;color:var(--text2);margin-bottom:4px}
+.cc ul{padding-left:14px}
+.tri{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px}
+.ti{background:var(--bg3);border:1px solid var(--border);border-radius:var(--r);padding:14px 12px;text-align:center}
+.ti.lb{border-color:var(--lime2)}
+.ti h4{font-size:13px;font-weight:700;color:var(--text);margin-bottom:6px}
+.ti p{font-size:11px;color:var(--text2);line-height:1.5}
+.pill{display:inline-block;font-size:11px;font-weight:700;padding:3px 9px;border-radius:20px;margin-bottom:10px;border:1px solid var(--lime2);background:#141a06;color:var(--lime)}
+.pill.warn{background:#1a0a08;color:var(--warn2);border-color:var(--warn)}
+.pill.gold{background:#1a1400;color:var(--gold);border-color:var(--gold)}
+.clabel{font-size:13px;color:var(--text2);font-weight:600;margin-bottom:6px}
+.cgroup{margin-bottom:14px}
+.cinput,.cselect{width:100%;background:var(--bg3);border:1px solid var(--border);border-radius:var(--rsm);color:var(--text);font-size:15px;font-family:inherit;padding:11px 14px;outline:none;transition:border-color .2s}
+.cinput:focus,.cselect:focus{border-color:var(--lime)}
+.cselect option{background:var(--bg2)}
+.cbtn{width:100%;background:var(--lime2);color:#0a0a0a;font-size:15px;font-weight:800;border:none;border-radius:var(--rsm);padding:14px;cursor:pointer;font-family:inherit;transition:background .2s,transform .1s}
+.cbtn:hover{background:var(--lime)}.cbtn:active{transform:scale(.98)}
+.cres{background:#141a06;border:1px solid var(--lime2);border-radius:var(--r);padding:18px;margin-top:14px;display:none}
+.cres.on{display:block}
+.rrow{display:flex;justify-content:space-between;align-items:center;padding:9px 0;border-bottom:1px solid var(--border);font-size:14px}
+.rrow:last-child{border-bottom:none}
+.rl{color:var(--text2)}.rv{font-weight:700;color:var(--text)}
+.rv.lime{color:var(--lime);font-size:16px}.rv.gold{color:var(--gold)}.rv.warn{color:var(--warn2)}
+.chi{background:var(--card);border:1px solid var(--border);border-radius:var(--rsm);padding:14px 16px;margin-bottom:8px;display:flex;align-items:flex-start;gap:12px;cursor:pointer;transition:border-color .2s,background .2s;-webkit-tap-highlight-color:transparent}
+.chi.done{border-color:var(--lime2);background:#141a06}
+.chbox{width:22px;height:22px;border:2px solid var(--border);border-radius:5px;flex-shrink:0;margin-top:1px;display:flex;align-items:center;justify-content:center;font-size:13px;color:transparent;transition:all .2s}
+.chi.done .chbox{background:var(--lime);border-color:var(--lime);color:#0a0a0a;font-weight:900}
+.chtxt h4{font-size:14px;font-weight:700;color:var(--text);margin-bottom:3px}
+.chtxt p{font-size:12px;color:var(--text2)}
+.chi.done .chtxt h4{color:var(--lime)}
+.pw{background:var(--bg3);border-radius:20px;height:7px;margin-bottom:6px;overflow:hidden}
+.pb{height:100%;background:var(--lime);border-radius:20px;transition:width .4s}
+.plabel{font-size:13px;color:var(--text2);margin-bottom:16px}
+.plabel span{color:var(--lime);font-weight:700}
+.la{display:flex;gap:10px;margin-top:28px;flex-wrap:wrap}
+.lb2{flex:1;min-width:130px;text-align:center;text-decoration:none;font-size:13px;font-weight:700;padding:11px 16px;border-radius:var(--rsm);transition:opacity .2s;display:block}
+.lb2:hover{opacity:.85}.lb2.yt{background:#c4302b;color:#fff}.lb2.blog{background:#03c75a;color:#fff}
+footer{text-align:center;padding:20px 16px;font-size:11px;color:var(--text3);border-top:1px solid var(--border)}
+@media(max-width:500px){
+  .sg{grid-template-columns:1fr 1fr}
+  .cmp{grid-template-columns:1fr}
+  .tri{grid-template-columns:1fr}
+  .sh{font-size:18px}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="hi">
+    <div class="ht">
+      <span class="logo">노후나침반</span>
+      <span class="htitle">2026 연금 자산 운용 및 절세 전략</span>
+      <span class="hsub">5070 노후 자산 관리</span>
+    </div>
+    <nav class="tabs">
+      <button class="tbtn on" onclick="sw('summary',this)">📌 핵심 요약</button>
+      <button class="tbtn" onclick="sw('pension3',this)">📊 연금 3대장</button>
+      <button class="tbtn" onclick="sw('tax',this)">💰 절세 전략</button>
+      <button class="tbtn" onclick="sw('calc',this)">🧮 세액공제 계산기</button>
+      <button class="tbtn" onclick="sw('protect',this)">⚠️ 압류 방어</button>
+      <button class="tbtn" onclick="sw('checklist',this)">✅ 실천 체크</button>
+    </nav>
+  </div>
+</header>
+
+<div class="content">
+
+<!-- 핵심 요약 -->
+<div id="tab-summary" class="panel on">
+  <div class="sh">알면 전략, 모르면 공포 — 연금 자산 운용의 핵심</div>
+  <div class="ss">일반 계좌와 연금 계좌, 세금 차이가 노후 생활비의 지속 가능성을 결정합니다.</div>
+
+  <div class="sg">
+    <div class="sb lb"><div class="sn">1.7<span style="font-size:14px">억</span></div><div class="sd">일반 계좌 대비<br>연금 계좌 잔고 격차</div></div>
+    <div class="sb"><div class="sn">3<span style="font-size:14px">%</span></div><div class="sd">2026 신설<br>종신 수령 저율 과세</div></div>
+    <div class="sb"><div class="sn">148.5<span style="font-size:14px">만</span></div><div class="sd">최대 연말정산<br>환급액</div></div>
+  </div>
+
+  <div class="card">
+    <div class="ctitle">📈 왜 지금 연금 운용에 집중해야 하는가</div>
+    <p style="font-size:13px;color:var(--text2);margin-bottom:10px">100세 시대의 공포는 자산 고갈, 즉 '장수 리스크'입니다. 아는 것이 힘이고, 모르면 공포지만, 알면 전략이 되는 시대입니다.</p>
+    <div style="background:var(--bg3);border-radius:var(--rsm);padding:14px;text-align:center">
+      <div style="font-size:12px;color:var(--text2);margin-bottom:8px">일반 계좌 vs 연금 계좌 (동일 운용 가정)</div>
+      <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px">
+        <div style="width:60px;font-size:11px;color:var(--text2);text-align:right">일반 계좌</div>
+        <div style="flex:1;background:#333;height:18px;border-radius:4px;width:35%"></div>
+      </div>
+      <div style="display:flex;align-items:center;gap:8px">
+        <div style="width:60px;font-size:11px;color:var(--lime);text-align:right">연금 계좌</div>
+        <div style="background:var(--lime);height:18px;border-radius:4px;width:100%"></div>
+      </div>
+      <div style="font-size:18px;font-weight:900;color:var(--lime);margin-top:10px">1억 7,000만 원 잔고 격차</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="ctitle">⚖️ 세금을 결정하는 연금 인출의 법적 순서</div>
+    <div class="flow">
+      <div class="fstep">
+        <div style="display:flex;flex-direction:column;align-items:center"><div class="fnum">1</div><div style="width:2px;height:20px;background:var(--border);margin:3px 0"></div></div>
+        <div class="fbody" style="margin-bottom:0"><h3>세액공제 받지 않은 원금</h3><p>완벽한 비과세 — 세금 0원</p><span class="ftag">최우선 인출</span></div>
+      </div>
+      <div class="fstep">
+        <div style="display:flex;flex-direction:column;align-items:center"><div class="fnum">2</div><div style="width:2px;height:20px;background:var(--border);margin:3px 0"></div></div>
+        <div class="fbody" style="margin-bottom:0"><h3>이연퇴직소득</h3><p>퇴직소득세 30~50% 감면 적용</p><span class="ftag">장기 보유 유리</span></div>
+      </div>
+      <div class="fstep">
+        <div style="display:flex;flex-direction:column;align-items:center"><div class="fnum">3</div></div>
+        <div class="fbody" style="margin-bottom:0"><h3>세액공제 받은 원금 + 운용 수익</h3><p>연금소득세 3.3~5.5% 적용</p><span class="ftag warn">한도 관리 필수</span></div>
+      </div>
+    </div>
+    <p style="font-size:12px;color:var(--text3)">💡 인출 순서는 법으로 강제됨 — 초기 인출 시 세금 부담이 없음을 역이용해 현금흐름을 설계할 수 있습니다.</p>
+  </div>
+
+  <div class="la">
+    <a href="https://youtube.com/channel/UCAGQIQKaCIjlEOoFVuim4kw?si=pODLoxXqpqHf9F3b" target="_blank" class="lb2 yt">▶ 유튜브에서 보기</a>
+    <a href="https://blog.naver.com/nohu_nachimban" target="_blank" class="lb2 blog">📝 블로그 자세히 보기</a>
+  </div>
+</div>
+
+<!-- 연금 3대장 -->
+<div id="tab-pension3" class="panel">
+  <div class="sh">노후 자산을 지키는 연금 3대장</div>
+  <div class="ss">연금저축·개인형 퇴직연금·개인종합자산관리계좌, 각각의 역할을 정확히 아세요.</div>
+
+  <div class="tri">
+    <div class="ti lb"><h4>연금저축</h4><p>연 600만 원 한도<br>세액공제<br><strong style="color:var(--lime)">주식형 펀드 100%</strong> 공격적 운용 가능 (자유도 최상)</p></div>
+    <div class="ti"><h4>개인형 퇴직연금<br>(IRP)</h4><p>합산 연 900만 원 한도<br>안전자산 <strong style="color:var(--text)">30% 의무</strong><br>퇴직금 수령의 핵심 방어선</p></div>
+    <div class="ti"><h4>개인종합자산관리<br>계좌 (ISA)</h4><p>비과세 및 손익통산<br>만기 시 연금 전환을 통한 <strong style="color:var(--text)">추가 세액공제</strong> 혜택</p></div>
+  </div>
+
+  <span class="pill">수익률의 늪 탈출 — 보험에서 펀드로</span>
+  <div class="card">
+    <div class="cmp">
+      <div class="cc">
+        <h3 style="color:var(--text2)">보험형</h3>
+        <ul><li>원금 보장형 안정성</li><li>낮은 공시이율 + 사업비 차감</li><li>물가상승률 방어 취약</li></ul>
+      </div>
+      <div class="cc" style="border-color:var(--lime2)">
+        <h3 style="color:var(--lime)">펀드/상장지수펀드</h3>
+        <ul><li>직접 투자로 높은 수익률 추구</li><li>원금 보존을 넘어선 '자산 성장' 포커스</li><li>'계좌 이체 제도' 활용 시 세금 페널티 없음</li></ul>
+      </div>
+    </div>
+    <p style="font-size:12px;color:var(--text3)">💡 계좌 이체 제도를 활용하면 세금 페널티 없이 즉시 증권사 연금저축펀드로 이동 가능합니다.</p>
+  </div>
+
+  <span class="pill">자산 성격에 맞는 계좌별 포트폴리오</span>
+  <div class="card">
+    <div style="display:flex;flex-direction:column;gap:8px">
+      <div style="background:var(--bg3);border-radius:var(--rsm);padding:12px 14px">
+        <div style="font-size:13px;font-weight:700;color:var(--lime);margin-bottom:4px">🚀 연금저축펀드 — 공격형</div>
+        <p style="font-size:12px;color:var(--text2)">100% 주식형 상장지수펀드 등 공격적 투자 가능. 미국 성장주 위주 배치로 장기 수익률 극대화.</p>
+      </div>
+      <div style="background:var(--bg3);border-radius:var(--rsm);padding:12px 14px">
+        <div style="font-size:13px;font-weight:700;color:var(--text);margin-bottom:4px">🛡️ 개인형 퇴직연금 — 안전 방어형</div>
+        <p style="font-size:12px;color:var(--text2)">안전자산 30% 의무 룰 적용. 글로벌 채권 및 예금 매칭으로 전체 포트폴리오의 변동성 집중 관리.</p>
+      </div>
+      <div style="background:var(--bg3);border-radius:var(--rsm);padding:12px 14px">
+        <div style="font-size:13px;font-weight:700;color:var(--text);margin-bottom:4px">💎 개인종합자산관리계좌 — 인컴 창출형</div>
+        <p style="font-size:12px;color:var(--text2)">고배당·월배당 상장지수펀드 집중 배치. 비과세 혜택으로 세금 없는 지속적 현금흐름 창출.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 절세 전략 -->
+<div id="tab-tax" class="panel">
+  <div class="sh">2026 절세 전략 완전 정복</div>
+  <div class="ss">세액공제부터 건강보험료 방어까지, 알아야 할 모든 전략입니다.</div>
+
+  <span class="pill gold">2026 신설 — 종신 수령 3% 저율 과세</span>
+  <div class="card">
+    <div style="display:flex;gap:14px;align-items:center">
+      <div style="flex-shrink:0;text-align:center"><div style="font-size:40px;font-weight:900;color:var(--lime);line-height:1">3<span style="font-size:20px">%</span></div><div style="font-size:11px;color:var(--text2);margin-top:4px">종신 수령 선택 시<br>나이 무관 일괄 적용</div></div>
+      <div><p style="font-size:13px;color:var(--text2)">기존에는 연령별 3~5% 차등 세율(70세 미만은 5%)이 적용됐습니다. 2026년부터 종신 수령 계약 시 나이와 관계없이 3%가 적용되어, 일찍 연금을 수령하는 5060세대가 세금을 최대 40% 아낄 수 있습니다.</p></div>
+    </div>
+  </div>
+
+  <span class="pill">장기 수령의 마법 — 퇴직소득세 감면 확대</span>
+  <div class="card">
+    <div class="tri">
+      <div class="ti"><h4>1~10년 차</h4><p style="font-size:18px;font-weight:900;color:var(--text);margin:6px 0">30%</p><p>감면</p></div>
+      <div class="ti"><h4>11~20년 차</h4><p style="font-size:18px;font-weight:900;color:var(--text);margin:6px 0">40%</p><p>감면</p></div>
+      <div class="ti lb"><h4>20년 초과<br>(2026 신설)</h4><p style="font-size:18px;font-weight:900;color:var(--lime);margin:6px 0">50%</p><p style="color:var(--lime)">반값 감면</p></div>
+    </div>
+    <p style="font-size:12px;color:var(--text3)">일시금 수령 &lt; 장기 분할 수령 — 세금 혜택의 온전한 향유를 위한 전략적 인내가 필요합니다.</p>
+  </div>
+
+  <span class="pill warn">건강보험료 폭탄? 사적연금의 방어막</span>
+  <div class="card">
+    <div class="cmp">
+      <div class="cc">
+        <h3 style="color:var(--warn2)">공적연금 (국민연금 등)</h3>
+        <ul><li>피부양자 자격 심사·건보료 산정에 소득 100% 반영</li><li>통제 불가능한 보험료 상승 리스크</li></ul>
+      </div>
+      <div class="cc" style="border-color:var(--lime2)">
+        <h3 style="color:var(--lime)">사적연금 (연금저축/IRP)</h3>
+        <ul><li>분리과세 시 건보료 소득 합산 완벽 제외</li><li>연 1,500만 원 이하 수령 시 피부양자 자격 절대 유지</li></ul>
+      </div>
+    </div>
+    <div class="sbox" style="margin-bottom:0">
+      <div class="st">⚠️ 국민연금과 건강보험료의 50% 법칙</div>
+      <p>국민연금 소득 × 50% = 지역가입자 건보료 산정 반영. 연간 합산 소득 2,000만 원 초과 시 자녀의 피부양자 자격 즉시 탈락합니다.</p>
+    </div>
+  </div>
+
+  <span class="pill">마법의 숫자 '1,500만 원'을 사수하라</span>
+  <div class="card">
+    <div style="text-align:center;background:var(--bg3);border-radius:var(--rsm);padding:16px;margin-bottom:12px">
+      <div style="font-size:28px;font-weight:900;color:var(--lime)">1,500만 원 이하</div>
+      <div style="font-size:12px;color:var(--text2);margin-top:4px">3.3~5.5% 저율 과세로 완벽 종결 (건보료 철통 방어)</div>
+    </div>
+    <div class="cmp">
+      <div class="cc">
+        <h3 style="color:var(--warn2)">⚠️ 초과 시 리스크</h3>
+        <ul><li>전체 금액 종합과세 또는 16.5% 분리과세 적용</li><li>건보료 영향권 진입 가능성 급증</li></ul>
+      </div>
+      <div class="cc" style="border-color:var(--lime2)">
+        <h3 style="color:var(--lime)">🔒 실전 솔루션</h3>
+        <ul><li>'월 125만 원' 인출 한도 설정</li><li>금융기관에 즉각적인 잠금(Lock) 설정 요청</li></ul>
+      </div>
+    </div>
+  </div>
+
+  <span class="pill">자산 수명을 늘리는 '계좌 쪼개기' 전략</span>
+  <div class="card">
+    <p style="font-size:13px;color:var(--text2);margin-bottom:10px">단일 계좌보다 다계좌(2개 이상) 분리 운용이 인출 제어에 압도적으로 유리합니다.</p>
+    <div style="display:flex;flex-direction:column;gap:8px">
+      <div style="background:var(--bg3);border-radius:var(--rsm);padding:12px 14px">
+        <div style="font-size:13px;font-weight:700;color:var(--lime);margin-bottom:4px">비과세 전용 계좌 분리</div>
+        <p style="font-size:12px;color:var(--text2)">세액공제 미적용 자금만 모은 계좌를 별도 생성. 선(先) 비과세 인출을 통한 '과세 이연' 효과 극대화.</p>
+      </div>
+      <div style="background:var(--bg3);border-radius:var(--rsm);padding:12px 14px">
+        <div style="font-size:13px;font-weight:700;color:var(--lime);margin-bottom:4px">퇴직금 전용 IRP 신설</div>
+        <p style="font-size:12px;color:var(--text2)">퇴직금 수령 시 기존 IRP와 섞이지 않도록 퇴직금 전용 계좌 별도 개설 강력 권장. 정교한 절세의 시작입니다.</p>
+      </div>
+    </div>
+  </div>
+
+  <span class="pill">개인종합자산관리계좌 풍차 돌리기</span>
+  <div class="card">
+    <p style="font-size:13px;color:var(--text2);margin-bottom:10px">개인종합자산관리계좌 만기 자금을 연금 계좌로 전환 시 전환 금액의 10% 추가 공제(최대 300만 원)가 적용됩니다.</p>
+    <div style="text-align:center;background:var(--bg3);border-radius:var(--rsm);padding:14px">
+      <div style="font-size:13px;color:var(--text2)">3년마다 개인종합자산관리계좌 만기 → 연금 전환 반복</div>
+      <div style="font-size:20px;font-weight:900;color:var(--lime);margin-top:6px">+300만 원 추가 세액공제</div>
+    </div>
+  </div>
+
+  <span class="pill">2026년 7월 시행 — 해외 상장지수펀드 이중과세 완전 해소</span>
+  <div class="card">
+    <div class="cmp">
+      <div class="cc">
+        <h3 style="color:var(--text2)">BEFORE</h3>
+        <ul><li>미국 정부 배당세(15%) + 국내 연금소득세(5.5%) 이중 납부</li><li>투자 효율 저하</li></ul>
+      </div>
+      <div class="cc" style="border-color:var(--lime2)">
+        <h3 style="color:var(--lime)">AFTER (2026.07~)</h3>
+        <ul><li>외국 납부 세액 자동 공제 시스템</li><li>별도 신청 불필요</li><li>이중 세금 부담 사실상 제로(0)화</li></ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 세액공제 계산기 -->
+<div id="tab-calc" class="panel">
+  <div class="sh">연말정산 세액공제 환급 계산기</div>
+  <div class="ss">연금저축·개인형 퇴직연금 납입액과 소득 구간을 입력하면 예상 환급액을 계산해 드립니다.</div>
+
+  <div class="card">
+    <div class="cgroup">
+      <div class="clabel">연금저축 연간 납입액 (만 원, 최대 600)</div>
+      <input class="cinput" type="number" id="pa" placeholder="예: 600" min="0" max="600">
+    </div>
+    <div class="cgroup">
+      <div class="clabel">개인형 퇴직연금 연간 추가 납입액 (만 원, 최대 300)</div>
+      <input class="cinput" type="number" id="ia" placeholder="예: 300" min="0" max="300">
+    </div>
+    <div class="cgroup">
+      <div class="clabel">총급여 구간</div>
+      <select class="cselect" id="incRange">
+        <option value="0.165">5,500만 원 이하 (공제율 16.5%)</option>
+        <option value="0.132">5,500만 원 초과 (공제율 13.2%)</option>
+      </select>
+    </div>
+    <button class="cbtn" onclick="calcTax()">예상 환급액 계산하기</button>
+    <div class="cres" id="taxRes">
+      <div class="rrow"><span class="rl">연금저축 납입액</span><span class="rv" id="t1">—</span></div>
+      <div class="rrow"><span class="rl">개인형 퇴직연금 납입액</span><span class="rv" id="t2">—</span></div>
+      <div class="rrow"><span class="rl">합산 세액공제 대상금액</span><span class="rv" id="t3">—</span></div>
+      <div class="rrow"><span class="rl">적용 공제율</span><span class="rv" id="t4">—</span></div>
+      <div class="rrow" style="padding:14px 0"><span class="rl" style="font-weight:700;font-size:15px">예상 환급액</span><span class="rv lime" style="font-size:18px" id="t5">—</span></div>
+      <div id="t6" style="font-size:13px;color:var(--text2);padding-top:10px;border-top:1px solid var(--border);line-height:1.7"></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="ctitle">📐 2026 필수 납입 순서</div>
+    <div style="display:flex;flex-direction:column;gap:8px">
+      <div style="background:var(--bg3);border-radius:var(--rsm);padding:11px 14px;font-size:13px;color:var(--text2)">1️⃣ <strong style="color:var(--text)">유연성 확보:</strong> 연금저축 600만 원 우선 납입</div>
+      <div style="background:var(--bg3);border-radius:var(--rsm);padding:11px 14px;font-size:13px;color:var(--text2)">2️⃣ <strong style="color:var(--text)">한도 충족:</strong> 개인형 퇴직연금 300만 원 추가 (합산 900만 원 MAX)</div>
+      <div style="background:var(--bg3);border-radius:var(--rsm);padding:11px 14px;font-size:13px;color:var(--text2)">3️⃣ <strong style="color:var(--text)">비과세 극대화:</strong> 여유 자금은 개인종합자산관리계좌 및 연금 계좌 추가 납입 (연 최대 1,800만 원 한도)</div>
+    </div>
+  </div>
+  <p style="font-size:11px;color:var(--text3);margin-top:8px">※ 이 계산기는 일반적인 가이드라인을 기반으로 합니다. 실제 환급액은 개인 소득 및 공제 항목에 따라 다를 수 있으므로 정확한 확인은 세무 전문가와 상담하세요.</p>
+</div>
+
+<!-- 압류 방어 -->
+<div id="tab-protect" class="panel">
+  <div class="sh">노후 자산을 지키는 압류 방어 전략</div>
+  <div class="ss">예기치 못한 위기에도 노후 생활비를 지키는 법적 안전장치를 확인하세요.</div>
+
+  <span class="pill">최후의 보루 — 퇴직연금은 압류가 불가능합니다</span>
+  <div class="sbox">
+    <div class="st">🔒 100% 압류 방어 절대 안전지대</div>
+    <ul>
+      <li>근로자퇴직급여 보장법에 따라 개인형 퇴직연금 및 DC형 퇴직연금 수급권 완벽 보호</li>
+      <li>법원의 압류 명령이 있어도 금융기관이 지급을 거절할 수 있음</li>
+    </ul>
+    <p style="margin-top:8px">채무 문제나 사업 실패 등 예기치 못한 위기가 발생해도, 노후 생활비 원천(퇴직금)은 국가가 법으로 안전하게 보존합니다.</p>
+  </div>
+
+  <span class="pill">2026 신설 — 빚 독촉에도 안전한 '생계비계좌'</span>
+  <div class="card">
+    <div style="text-align:center;background:var(--bg3);border-radius:var(--rsm);padding:16px;margin-bottom:12px">
+      <div style="font-size:11px;color:var(--text2);margin-bottom:6px">2026.02.01 시행</div>
+      <div style="font-size:28px;font-weight:900;color:var(--lime)">월 250만 원</div>
+      <div style="font-size:12px;color:var(--text2);margin-top:4px">한도 내 예금 전액 압류 금지</div>
+    </div>
+    <div class="cmp">
+      <div class="cc">
+        <h3 style="color:var(--text)">전 국민 1인 1계좌</h3>
+        <ul><li>지정 제도 도입</li><li>최소한의 생존권 보장</li></ul>
+      </div>
+      <div class="cc" style="border-color:var(--lime2)">
+        <h3 style="color:var(--lime)">즉각적인 효력</h3>
+        <ul><li>복잡한 별도 법정 다툼 불필요</li><li>계좌 '지정'만으로 즉시 법적 방어막 구축</li></ul>
+      </div>
+    </div>
+  </div>
+
+  <span class="pill">국민연금 수급자를 위한 '안심통장' 활용법</span>
+  <div class="card">
+    <div style="text-align:center;background:var(--bg3);border-radius:var(--rsm);padding:16px;margin-bottom:12px">
+      <div style="font-size:28px;font-weight:900;color:var(--lime)">월 185만 원</div>
+      <div style="font-size:12px;color:var(--text2);margin-top:4px">노령연금 수급액 중 이 금액 이하는 법원 압류 명령으로부터 완벽 보호</div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:8px">
+      <div style="background:var(--bg3);border-radius:var(--rsm);padding:12px 14px;font-size:13px;color:var(--text2)">
+        ⚠️ <strong style="color:var(--text)">초과 금액 관리:</strong> 연금 수령액이 185만 원을 초과할 경우, 초과분은 일반 계좌 등 별도 계좌와 병행 수령하는 분리 세팅이 필수적입니다.
+      </div>
+      <div style="background:var(--bg3);border-radius:var(--rsm);padding:12px 14px;font-size:13px;color:var(--text2)">
+        ✅ <strong style="color:var(--text)">무결점 방어망:</strong> 번거로운 법적 절차 없이, 안심통장 개설 하나만으로 기초 생계 목적의 연금을 완벽히 지켜낼 수 있습니다.
+      </div>
+    </div>
+  </div>
+
+  <span class="pill">당장 실천해야 할 '연금 연차 쌓기' 기술</span>
+  <div class="card">
+    <p style="font-size:13px;color:var(--text2);margin-bottom:12px">퇴직소득세 감면 연차는 퇴직 시점이 아닌 '실제 첫 수령 개시일'부터 계산됩니다.</p>
+    <div class="tri">
+      <div class="ti"><h4>시계 작동 조건</h4><p>실제 첫 수령 개시일부터 연차 계산 시작</p></div>
+      <div class="ti lb"><h4>소액 인출 개시</h4><p style="font-size:16px;font-weight:900;color:var(--lime);margin:4px 0">월 1만 원</p><p>최소 금액으로 즉시 인출 개시하여 '연차 시계'를 돌리세요</p></div>
+      <div class="ti"><h4>미래의 파격적 절세</h4><p>10년 연차를 미리 쌓아두면 향후 고액 인출 시 40~50% 반값 감면</p></div>
+    </div>
+  </div>
+</div>
+
+<!-- 실천 체크리스트 -->
+<div id="tab-checklist" class="panel">
+  <div class="sh">5070세대 은퇴 자금 사수 실천 체크리스트</div>
+  <div class="ss">4대 행동 강령을 중심으로 항목을 클릭해 체크하세요.</div>
+
+  <div class="pw"><div class="pb" id="pb" style="width:0%"></div></div>
+  <div class="plabel" id="pl"><span>0</span> / 9 완료</div>
+
+  <div id="chklist">
+    <div class="chi" onclick="tc(this)"><div class="chbox">✓</div><div class="chtxt"><h4>연금 계좌 최소 2개 이상으로 쪼개기</h4><p>운용 효율과 과세 이연을 극대화하는 '계좌 독립 및 다변화' 전략</p></div></div>
+    <div class="chi" onclick="tc(this)"><div class="chbox">✓</div><div class="chtxt"><h4>개인형 퇴직연금 입금 즉시 월 1만 원 인출 개시</h4><p>퇴직소득세 감면 연차를 지금 당장 쌓기 시작하세요</p></div></div>
+    <div class="chi" onclick="tc(this)"><div class="chbox">✓</div><div class="chtxt"><h4>종신 수령 방식 계약 검토</h4><p>나이 불문 3% 저율 과세 확정 — 2026 신설 혜택 적극 활용</p></div></div>
+    <div class="chi" onclick="tc(this)"><div class="chbox">✓</div><div class="chtxt"><h4>사적연금 인출액 연 1,500만 원(월 125만 원) 이내 잠금 설정</h4><p>금융기관에 인출 한도 설정을 요청하여 건강보험료를 방어하세요</p></div></div>
+    <div class="chi" onclick="tc(this)"><div class="chbox">✓</div><div class="chtxt"><h4>연금저축·개인형 퇴직연금 세액공제 한도 채우기</h4><p>합산 900만 원까지 — 1순위 연금저축 600만 원, 2순위 개인형 퇴직연금 300만 원</p></div></div>
+    <div class="chi" onclick="tc(this)"><div class="chbox">✓</div><div class="chtxt"><h4>보험형 연금 계좌, 펀드형으로 전환 검토</h4><p>계좌 이체 제도 활용 시 세금 페널티 없이 증권사 연금저축펀드로 이동 가능</p></div></div>
+    <div class="chi" onclick="tc(this)"><div class="chbox">✓</div><div class="chtxt"><h4>국민연금 수령 시점 조절 검토</h4><p>건강보험료 50% 법칙을 고려해 수령 시점과 사적연금 비중을 함께 설계하세요</p></div></div>
+    <div class="chi" onclick="tc(this)"><div class="chbox">✓</div><div class="chtxt"><h4>생계비계좌 지정 여부 확인 (2026.02.01 시행)</h4><p>월 250만 원 한도 내 예금 압류 금지 혜택을 위한 1인 1계좌 지정</p></div></div>
+    <div class="chi" onclick="tc(this)"><div class="chbox">✓</div><div class="chtxt"><h4>국민연금 안심통장 개설 검토</h4><p>월 185만 원 이하 수급액을 압류로부터 보호하는 전용 통장 활용</p></div></div>
+  </div>
+
+  <div style="background:var(--bg3);border:1px solid var(--lime2);border-radius:var(--r);padding:16px;margin-top:14px;text-align:center">
+    <div style="font-size:15px;font-weight:900;color:var(--lime);margin-bottom:6px">아는 것이 힘이고, 알면 전략이 됩니다.</div>
+    <div style="font-size:13px;color:var(--text2)">세금 차이가 노후 생활비의 지속 가능성을 결정합니다.<br>지금 바로 내 연금 계좌 구조를 점검해 보세요.</div>
+  </div>
+
+  <div class="la">
+    <a href="https://youtube.com/channel/UCAGQIQKaCIjlEOoFVuim4kw?si=pODLoxXqpqHf9F3b" target="_blank" class="lb2 yt">▶ 유튜브에서 보기</a>
+    <a href="https://blog.naver.com/nohu_nachimban" target="_blank" class="lb2 blog">📝 블로그 자세히 보기</a>
+  </div>
+</div>
+
+</div>
+
+<footer>
+  ※ 이 자료는 일반적인 정보 제공 목적으로 제작되었습니다. 세금 및 법적 보호 기준은 개인별 상황에 따라 다를 수 있으므로, 중요한 의사결정 전에는 반드시 세무 전문가 또는 법률 전문가와 상담하시기 바랍니다.<br>
+  © 2026 노후나침반 (Retirement Compass)
+</footer>
+
+<script>
+function sw(id,btn){
+  document.querySelectorAll('.panel').forEach(p=>p.classList.remove('on'));
+  document.querySelectorAll('.tbtn').forEach(b=>b.classList.remove('on'));
+  document.getElementById('tab-'+id).classList.add('on');
+  btn.classList.add('on');
+}
+function calcTax(){
+  const pa=parseFloat(document.getElementById('pa').value)||0;
+  const ia=parseFloat(document.getElementById('ia').value)||0;
+  const rate=parseFloat(document.getElementById('incRange').value);
+  if(pa<=0 && ia<=0){alert('납입액을 입력해 주세요.');return;}
+  const paCapped=Math.min(pa,600);
+  let total=paCapped+ia;
+  total=Math.min(total,900);
+  const refund=Math.round(total*rate);
+  const el=document.getElementById('taxRes');
+  el.classList.add('on');
+  document.getElementById('t1').textContent=paCapped+'만 원';
+  document.getElementById('t2').textContent=Math.min(ia,300)+'만 원';
+  document.getElementById('t3').textContent=total+'만 원 (한도 900만 원)';
+  document.getElementById('t4').textContent=(rate*100).toFixed(1)+'%';
+  document.getElementById('t5').textContent='약 '+refund+'만 원';
+  let advice='';
+  if(total<900){
+    advice='아직 세액공제 한도(900만 원)에 여유가 있습니다. 연금저축 600만 원 우선 납입 후 개인형 퇴직연금으로 한도를 채우면 환급액을 더 늘릴 수 있습니다.';
+  } else {
+    advice='세액공제 한도를 모두 채우셨습니다! 추가 여유 자금이 있다면 개인종합자산관리계좌나 연금 계좌 추가 납입(연 최대 1,800만 원)으로 비과세 효과를 극대화해 보세요.';
+  }
+  document.getElementById('t6').textContent=advice;
+}
+function tc(item){
+  item.classList.toggle('done');
+  const tot=document.querySelectorAll('.chi').length;
+  const dn=document.querySelectorAll('.chi.done').length;
+  const pct=Math.round(dn/tot*100);
+  document.getElementById('pb').style.width=pct+'%';
+  document.getElementById('pl').innerHTML='<span>'+dn+'</span> / '+tot+' 완료';
+}
+</script>
+</body>
+</html>
